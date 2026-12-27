@@ -1,0 +1,6 @@
+mobile
+.next
+node_modules
+.wallets.json
+.env.local
+marketing/out

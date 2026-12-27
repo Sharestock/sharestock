@@ -1,0 +1,167 @@
+@import 'tailwindcss';
+
+/**
+ * Warm linen canvas, graphite actions, lime only as a status pulse.
+ * Surfaces step canvas → white → stone. Depth is tone, not shadow.
+ */
+@theme {
+  --color-canvas: #edede8;
+  --color-surface: #ffffff;
+  --color-raised: #dbdbd2;
+  --color-line: #d0d0c8;
+  --color-text: #292929;
+  --color-dim: #6f6f6e;
+  --color-accent: #141414;
+  --color-accent-hover: #292929;
+  --color-on-accent: #ffffff;
+  --color-positive: #4cc02b;
+  --color-negative: #8a3b32;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --text-12: 12px;
+  --text-12--line-height: 1.5;
+  --text-13: 13px;
+  --text-13--line-height: 1.5;
+  --text-15: 15px;
+  --text-15--line-height: 1.5;
+  --text-17: 17px;
+  --text-17--line-height: 1.4;
+  --text-22: 22px;
+  --text-22--line-height: 1.3;
+  --text-30: 30px;
+  --text-30--line-height: 1.2;
+  --text-30--letter-spacing: -0.01em;
+  --text-44: 44px;
+  --text-44--line-height: 1.15;
+  --text-44--letter-spacing: -0.01em;
+  --text-60: 60px;
+  --text-60--line-height: 1.05;
+  --text-60--letter-spacing: -0.01em;
+
+  --radius-input: 6px;
+  --radius-button: 200px;
+  --radius-card: 12px;
+  --radius-hero: 12px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+html,
+body {
+  background: var(--color-canvas);
+  color: var(--color-text);
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-15);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.measure {
+  max-width: 62ch;
+}
+
+.site-header {
+  color: var(--color-text);
+}
+
+.nav-pill {
+  border: 1px solid var(--color-line);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 220ms var(--ease-out) both;
+}
+
+@keyframes pulse-surface {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.skeleton {
+  background: var(--color-raised);
+  border-radius: var(--radius-input);
+  animation: pulse-surface 1.6s var(--ease-out) infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  animation: ticker 112s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+::selection {
+  background: rgba(20, 20, 20, 0.12);
+  color: #141414;
+}
