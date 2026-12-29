@@ -3,8 +3,8 @@ import Link from 'next/link'
 import { GeistMono } from 'geist/font/mono'
 import { GeistSans } from 'geist/font/sans'
 import './globals.css'
-import { brand, socialUrl } from '@/lib/brand'
-import { LogoMark, Wordmark } from '@/components/Logo'
+import { brand, githubUrl, socialUrl } from '@/lib/brand'
+import { GitHubMark, LogoMark, Wordmark } from '@/components/Logo'
 
 export const metadata: Metadata = {
   metadataBase: new URL(brand.baseUrl),
@@ -62,13 +62,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   </Link>
                 ))}
               </nav>
+              {githubUrl && (
+                <a
+                  href={githubUrl}
+                  rel="noreferrer noopener"
+                  target="_blank"
+                  aria-label={`${brand.name} on GitHub`}
+                  className="ml-auto inline-flex h-8 w-8 items-center justify-center rounded-button text-dim transition-colors duration-150 hover:text-text"
+                >
+                  <GitHubMark />
+                </a>
+              )}
               {socialUrl && (
                 <a
                   href={socialUrl}
                   rel="noreferrer noopener"
                   target="_blank"
                   aria-label={`${brand.name} on X`}
-                  className="ml-auto inline-flex h-8 w-8 items-center justify-center rounded-button text-dim transition-colors duration-150 hover:text-text"
+                  className={`${githubUrl ? 'ml-1' : 'ml-auto'} inline-flex h-8 w-8 items-center justify-center rounded-button text-dim transition-colors duration-150 hover:text-text`}
                 >
                   <XLogo />
                 </a>
@@ -106,6 +117,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   >
                     Support
                   </a>
+                  {githubUrl && (
+                    <a
+                      href={githubUrl}
+                      rel="noreferrer noopener"
+                      target="_blank"
+                      aria-label={`${brand.name} on GitHub`}
+                      className="inline-flex items-center transition-colors duration-150 hover:text-text"
+                    >
+                      <GitHubMark size={14} />
+                    </a>
+                  )}
                   {socialUrl && (
                     <a
                       href={socialUrl}

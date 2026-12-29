@@ -1,8 +1,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { LogoMark } from '@/components/Logo'
+import { CoinAddress } from '@/components/CoinAddress'
+import { GitHubMark, LogoMark } from '@/components/Logo'
 import { StockLogo } from '@/components/StockLogo'
-import { brand } from '@/lib/brand'
+import { brand, githubUrl } from '@/lib/brand'
 import { ASSETS, CHAIN_NAME, EXPLORER_URL, MEMES, NATIVE_SYMBOL, STOCKS } from '@/lib/config'
 import { formatUsd, getSolUsd, getStockPrice } from '@/lib/prices'
 
@@ -62,6 +63,17 @@ export default async function HomePage() {
           >
             Get the app
           </Link>
+          {githubUrl && (
+            <a
+              href={githubUrl}
+              rel="noreferrer noopener"
+              target="_blank"
+              className="inline-flex h-11 items-center gap-2 rounded-button bg-raised px-5 text-15 font-normal text-text transition-colors duration-150 hover:bg-line"
+            >
+              <GitHubMark size={18} />
+              GitHub
+            </a>
+          )}
         </div>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <Link href="/app" aria-label="Get the Android APK" className="transition-opacity duration-150 hover:opacity-85">
@@ -71,6 +83,7 @@ export default async function HomePage() {
             <Image src="/badges/app-store-coming-soon.svg" alt="Coming soon on the App Store" width={162} height={48} className="h-11 w-auto" />
           </span>
         </div>
+        <CoinAddress className="mt-6" />
       </section>
 
       <div className="mx-auto max-w-[1120px] px-5">

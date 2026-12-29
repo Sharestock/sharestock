@@ -35,7 +35,7 @@ export const brand = {
   socialHandle: 'sharestockfun',
   /** The only official Sharestock coin. */
   coinTicker: 'SHARESTOCK',
-  coinMint: 'BUAS3MHjKEM6VAAYAqBRT4zTThmMAbVmrqZDJK2zxXvh',
+  coinMint: 'GZwR22zVxC3aVDJ6pUJzzBDZUXxHsQBGQcLbMKRHBU7z',
 } as const
 
 /** Absolute URL for a path, for share cards and metadata that cannot use relative links. */
@@ -44,3 +44,6 @@ export function absoluteUrl(path: string): string {
 }
 
 export const socialUrl = brand.socialHandle ? `https://x.com/${brand.socialHandle}` : null
+
+/** Public source. Empty string hides every GitHub link. */
+export const githubUrl = 'https://github.com/Sharestock/sharestock'

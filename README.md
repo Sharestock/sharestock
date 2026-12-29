@@ -25,7 +25,7 @@
 
 <p align="center">
   <strong>$SHARESTOCK</strong> on Solana<br>
-  <code>BUAS3MHjKEM6VAAYAqBRT4zTThmMAbVmrqZDJK2zxXvh</code>
+  <code>GZwR22zVxC3aVDJ6pUJzzBDZUXxHsQBGQcLbMKRHBU7z</code>
 </p>
 
 <img src="public/how.png" alt="Pick what to send, send the link, they claim it." width="100%">
